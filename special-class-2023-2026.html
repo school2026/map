@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>수원 특수학급 신·증설 현황</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -95,7 +95,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink)
   @page{size:A4 portrait;margin:12mm 12mm 10mm}
   html,body{height:auto!important;background:#fff!important;color:#111!important}
   .app{display:block!important;height:auto!important}
-  #map,.head,.ctl,#overview,.dtop,.legend,.zonebadge{display:none!important}
+  #map,#mtop,#toast,.grip,.head,.ctl,#overview,.dtop,.legend,.zonebadge{display:none!important}
   .side{width:100%!important;border:0!important;overflow:visible!important;height:auto!important}
   .scroll{overflow:visible!important}
   #detail{display:block!important;padding:0!important;font-size:11px}
@@ -126,15 +126,75 @@ td:first-child,th:first-child{text-align:left}
 .legend{position:absolute;right:12px;bottom:12px;background:#fff;border-radius:10px;padding:8px 12px;box-shadow:0 2px 10px rgba(0,0,0,.12);z-index:5;font-size:11.5px;display:flex;flex-direction:column;gap:4px}
 .zonebadge{position:absolute;left:12px;top:12px;z-index:5;background:#fff;border-radius:8px;padding:6px 10px;box-shadow:0 2px 10px rgba(0,0,0,.12);font-size:12px;display:none}
 svg text{font-family:'Noto Sans KR',sans-serif}
-@media (max-width:760px){.app{flex-direction:column-reverse;height:auto}.side{width:100%;height:auto;border-right:0}.scroll{overflow:visible}#map{height:58vh;flex:none}}
+#loc{position:absolute;right:12px;top:12px;z-index:6;height:38px;padding:0 14px 0 11px;border:0;border-radius:999px;background:var(--panel);color:var(--ink);font:inherit;font-size:13px;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,.2);display:flex;align-items:center;gap:6px;cursor:pointer}
+#loc svg{color:#2563eb}#loc:disabled{opacity:.75;cursor:wait}#loc:disabled svg{animation:lsp 1s linear infinite}@keyframes lsp{to{transform:rotate(360deg)}}
+#loc:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pin.me span{left:-10px;top:-10px;width:20px;height:20px;border-radius:50%;background:#2563eb;transform:none;border:3px solid #fff;box-shadow:0 0 0 9px rgba(37,99,235,.2),0 1px 5px rgba(0,0,0,.4)}.pin.me span::after{display:none}
+#toast{position:absolute;left:50%;top:64px;transform:translateX(-50%);z-index:60;background:#1f2937;color:#fff;font-size:13px;line-height:1.5;padding:10px 14px;border-radius:10px;width:max-content;max-width:calc(100vw - 32px);box-shadow:0 4px 16px rgba(0,0,0,.3)}
+#mtop,.grip,.mp,.mfoot{display:none}
+@media screen and (max-width:760px){
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+.app{position:fixed;inset:0;display:block;height:auto}
+#map{position:absolute;inset:0;height:auto}
+#mtop{display:block;position:absolute;left:0;right:0;top:0;z-index:40;padding:calc(8px + env(safe-area-inset-top)) 10px 0;pointer-events:none}
+#mtop>*{pointer-events:auto}
+.mbar{display:flex;gap:7px}.mbar .srch{flex:1;min-width:0}
+#mtop #q{height:44px;font-size:16px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.16);border-color:transparent;text-overflow:ellipsis}
+#mfb{height:44px;padding:0 14px;border-radius:12px;border:0;background:var(--panel);color:var(--ink);font:inherit;font-size:14px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.16);position:relative;white-space:nowrap}
+#mfb.on{background:var(--ink);color:var(--panel)}
+#mfb.mod::after{content:'';position:absolute;top:7px;right:7px;width:8px;height:8px;border-radius:50%;background:#e11d48}
+#qres{max-height:55vh}#qres .it{min-height:44px;font-size:14px}#qres .ad{overflow:hidden;text-overflow:ellipsis;min-width:0}#qres b{white-space:nowrap}
+#mtop #years{flex-wrap:nowrap;gap:0;margin-top:7px;background:var(--panel);border-radius:12px;padding:3px;box-shadow:0 2px 8px rgba(0,0,0,.16)}
+#mtop #years .lb{display:none}
+#mtop #years .btn{flex:1 1 auto;height:36px;padding:0 4px;border:0;border-radius:9px;font-size:13.5px;white-space:nowrap}
+#mtop #years .btn.on{font-weight:700}
+#mfil{display:none;margin-top:7px;background:var(--panel);border-radius:14px;padding:14px;box-shadow:0 6px 24px rgba(0,0,0,.22);max-height:calc(100dvh - 190px);overflow-y:auto;flex-direction:column;gap:14px}
+#mfil.show{display:flex}
+#mfil .row .lb{width:100%;font-size:12px;font-weight:700}
+#mfil .btn{height:38px;padding:0 14px;font-size:13.5px}
+#mfil #slider .lb2{font-weight:700}#mfil #base{height:10px;margin:12px 0 8px}
+#mfil #base::-webkit-slider-thumb{width:28px;height:28px}#mfil #base::-moz-range-thumb{width:26px;height:26px}
+#mfil .sl-ticks{font-size:12px}
+#mfil .legend{position:static;box-shadow:none;border-radius:10px;padding:10px 12px;background:var(--bg)!important;font-size:12.5px;flex-direction:row;flex-wrap:wrap;gap:6px 12px}
+#mfil .legend b,#mfil .legend>span:last-child{width:100%}
+#mdone{height:44px;border:0;border-radius:10px;background:var(--ink);color:var(--panel);font:inherit;font-size:14.5px;font-weight:700;flex-shrink:0}
+.zonebadge{top:calc(var(--mth,110px) + 8px);left:10px;max-width:calc(100% - 20px)}
+.side{position:absolute;left:0;right:0;bottom:0;width:100%;height:130px;z-index:30;border:0;border-radius:18px 18px 0 0;box-shadow:0 -4px 20px rgba(0,0,0,.18);transition:height .26s cubic-bezier(.2,.8,.2,1)}
+.side.drag{transition:none}
+.grip{display:block;height:20px;flex-shrink:0;touch-action:none;cursor:grab}
+.grip::after{content:'';display:block;width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto;position:relative;top:8px;filter:brightness(.85)}
+.head{padding:2px 16px 8px;border:0;touch-action:none}.head h1{font-size:16px}.head p{display:none}.head p.mp{display:block;font-size:12.5px;margin-top:1px}
+.side.peek,.side.peek *{touch-action:none}
+.side.det .head{display:none}
+.ctl{display:none}
+.scroll{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:env(safe-area-inset-bottom)}
+.sum{padding:4px 16px 10px}.sum b{font-size:19px}.sum span{font-size:11px;white-space:nowrap;letter-spacing:-.4px}.sum div{padding:8px 2px}
+.list{padding:0 16px 12px}.list h3{font-size:13.5px;color:var(--ink);margin:14px 0 4px}
+.item{min-height:46px;padding:6px 4px;border-radius:0;border-bottom:1px solid var(--line);gap:10px}.item .nm{font-size:15px}.item .ch{font-size:13px}.item .tag{font-size:12px}
+.mfoot{display:block;padding:0 16px 24px}
+.detail{padding:0 16px 32px}.dtop{position:sticky;top:-1px;box-shadow:0 -12px 0 var(--panel);background:var(--panel);z-index:5;margin:0 -16px 4px;padding:0 16px 6px}
+.back{font-size:14px;font-weight:700;color:var(--accent);padding:9px 12px 9px 0;margin:0}.prt{height:36px;font-size:13px;padding:0 13px}
+.detail h2{font-size:20px}.detail .ad{font-size:13px;line-height:1.5}.detail h4{font-size:14.5px;margin:22px 0 8px}
+.detail table{font-size:13.5px}.detail th{font-size:11.5px}.detail th,.detail td{padding:8px 2px}
+.detail td:first-child{line-height:1.25;white-space:nowrap}.detail td:first-child span{display:block}
+.note{font-size:12.5px}.detail.show{display:flex;flex-direction:column}.detail.show>.bpk{order:9;margin:20px 0 0}.bpk{font-size:13px}.bpk b{font-size:13px}.bpk input{font-size:16px;height:38px;width:130px}
+.nri{min-height:46px;font-size:14.5px}.nrs{font-size:12.5px}.nrd{font-size:13px}.nav{font-size:12.5px;padding:7px 11px}
+.nr>b{font-size:13.5px}#detail p .sl{display:inline-block;padding:5px 0;font-size:14.5px}
+.mk::after{content:'';position:absolute;inset:-7px;border-radius:50%}.mk{position:relative;font-size:11.5px}
+.sp:hover .tip{display:none}
+#loc{top:auto;right:12px;bottom:calc(var(--sh,190px) + 12px);height:44px;z-index:25;font-size:13.5px;transition:bottom .26s cubic-bezier(.2,.8,.2,1)}
+#toast{top:calc(var(--mth,110px) + 12px);font-size:14px}
+}
 </style>
 </head>
 <body>
 <div class="app">
-<aside class="side">
+<aside class="side" id="side">
+  <div class="grip" id="grip" role="button" tabindex="0" aria-label="목록 펼치기·접기"></div>
   <div class="head">
     <h1>수원 특수학급 신·증설 현황</h1>
     <p>2023~2026 · 정보관리 기준 (23~25년 12.1. / 26년 12.1. / 27년 3.1.)</p>
+    <p class="mp" id="mp"></p>
   </div>
   <div class="ctl">
     <div class="srch"><input id="q" type="search" placeholder="학교명 또는 주소 검색 (예: 매탄초, 매탄동 123)" autocomplete="off" aria-label="학교명 검색"><div id="qres" hidden></div></div>
@@ -149,11 +209,14 @@ svg text{font-family:'Noto Sans KR',sans-serif}
     <div id="overview">
       <div class="sum" id="sum"></div>
       <div class="list" id="list"></div>
+      <p class="note mfoot">정보관리 기준: 2023~2026년은 12. 1.자, 2027년은 3. 1.자(예상)</p>
     </div>
     <div class="detail" id="detail"></div>
   </div>
 </aside>
+<div id="mtop"><div class="mbar" id="mbar"><button id="mfb" aria-expanded="false" aria-controls="mfil">필터</button></div><div id="mfil"><p class="note" id="mtip" style="margin:0">원 안의 숫자는 특수학급 수예요. 지도를 확대하면 학교 이름과 학생 수 그래프가 나와요.</p><button id="mdone">지도 보기</button></div></div>
 <div id="map">
+  <button id="loc" type="button" title="현재 위치의 학구와 가까운 특수학급 보기"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5"/><circle cx="9" cy="9" r="1.4" fill="currentColor"/><path d="M9 1v3M9 14v3M1 9h3M14 9h3"/></svg><span>현재 위치</span></button>
   <div class="zonebadge" id="zb"></div>
   <div class="legend" id="legend"></div>
 </div>
@@ -177,8 +240,13 @@ function changeR(o,y){var b=baseY();return b?change(o,y,b):'same'}
 function change(o,y,bs){if(y==='2023'||!o.y[y])return 'same';var a=sc(o,bs||String(y-1)),b=sc(o,y);
   if(a===0&&b>0)return 'new';if(a>0&&b===0)return 'close';if(b>a)return 'up';if(b<a)return 'down';return 'same'}
 function col(c){return getComputedStyle(document.documentElement).getPropertyValue('--'+c).trim()}
-var map=new kakao.maps.Map(document.getElementById('map'),{center:new kakao.maps.LatLng(37.275,127.01),level:7});
-map.addControl(new kakao.maps.ZoomControl(),kakao.maps.ControlPosition.RIGHT);
+var MQ=window.matchMedia('(max-width:760px)');function mob(){return MQ.matches}
+var map=new kakao.maps.Map(document.getElementById('map'),{center:new kakao.maps.LatLng(37.275,127.01),level:mob()?8:7});
+if(!mob())map.addControl(new kakao.maps.ZoomControl(),kakao.maps.ControlPosition.RIGHT);
+/* 휴대폰: 멀리서는 학급수 원, 가까이(레벨 6 이하)에서는 학생수 그래프 */
+function em(){return mob()&&st.mode==='spark'&&map.getLevel()>6?'dot':st.mode}
+/* 아래 창에 가리지 않는 위치로 지도 이동 */
+function panLL(a,b){var p=new kakao.maps.LatLng(a,b);if(!mob()){map.panTo(p);return}var H=innerHeight,top=document.getElementById('mtop').offsetHeight,off=H/2-(top+H-Math.round(H*.46))/2,j=map.getProjection(),q=j.pointFromCoords(p);map.panTo(j.coordsFromPoint(new kakao.maps.Point(q.x,q.y+off)))}
 var marks=[],polys=[];
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
 function buildControls(){
@@ -225,16 +293,16 @@ function render(){var ymax=+st.y-1,S=document.getElementById('slider'),B=documen
   document.querySelectorAll('#changes .btn').forEach(function(b){b.classList.toggle('on',!!st.ch[b.dataset.k])});
   document.querySelectorAll('#changes .btn').forEach(function(b){b.style.display=(st.y==='2023'&&b.dataset.k!=='same')?'none':''});
   marks.forEach(function(m){m.setMap(null)});marks=[];
-  var showAll=true;
-  D.forEach(function(o){if(!visible(o))return;var c=changeR(o,st.y),n=sc(o,st.y),sz=18+Math.min(n,6)*4;
-    var d;if(st.mode==='spark'){d=el('div','sp'+(st.sel===o?' sel':''),spark(o,c));d.style.height='0';var sv=d.querySelector('svg');d.style.width=sv.getAttribute('width')+'px';}
+  var showAll=true,M=em(),isM=mob(),LVz=isM?+map.getLevel():0;
+  D.forEach(function(o){if(!visible(o))return;var c=changeR(o,st.y),n=sc(o,st.y),sz=isM?17+Math.min(n,6)*(LVz>7?2:3):18+Math.min(n,6)*4;
+    var d;if(M==='spark'){d=el('div','sp'+(st.sel===o?' sel':''),spark(o,c));d.style.height='0';var svE=d.querySelector('svg');d.style.width=svE.getAttribute('width')+'px';}
     else{d=el('div','mk'+(st.sel===o?' sel':''),n||'0');d.style.cssText+='width:'+sz+'px;height:'+sz+'px;background:'+(c==='same'?'#64748b':CH[c][1]);}
-    if(st.mode!=='spark')d.title=o.n+' 특수학급 '+n+'학급 · 학생 '+YEARS.map(function(y){return o.y[y]?sv(o.y[y]):'-'}).join('→');
-    if(o.dx){var sw=d.querySelector&&d.querySelector('svg');var f=st.mode==='spark'&&sw?Math.max(1,(+sw.getAttribute('width')+34)/92):1;d.style.marginLeft=Math.round(o.dx*f)+'px'}d.onclick=function(){select(o)};
+    if(M!=='spark')d.title=o.n+' 특수학급 '+n+'학급 · 학생 '+YEARS.map(function(y){return o.y[y]?sv(o.y[y]):'-'}).join('→');
+    if(o.dx){var sw=d.querySelector&&d.querySelector('svg');var f=M==='spark'&&sw?Math.max(1,(+sw.getAttribute('width')+34)/92):1;d.style.marginLeft=Math.round(o.dx*f)+'px'}d.onclick=function(){select(o)};
     var ov=new kakao.maps.CustomOverlay({position:new kakao.maps.LatLng(o.lat,o.lng),content:d,xAnchor:0,yAnchor:0,zIndex:st.sel===o?9:(c==='same'?1:3)});ov.setMap(map);marks.push(ov);
-    if(st.mode!=='spark'){var l=el('div','mlabel',o.n);var lo=new kakao.maps.CustomOverlay({position:new kakao.maps.LatLng(o.lat,o.lng),content:l,xAnchor:0,yAnchor:0,zIndex:2});lo.setMap(map);marks.push(lo)}
+    if(M!=='spark'&&(!isM||LVz<=6||st.sel===o)){var l=el('div','mlabel',o.n);var lo=new kakao.maps.CustomOverlay({position:new kakao.maps.LatLng(o.lat,o.lng),content:l,xAnchor:0,yAnchor:0,zIndex:2});lo.setMap(map);marks.push(lo)}
   });
-  summary();if(st.sel)detail(st.sel);
+  summary();if(st.sel)detail(st.sel);if(window.mUp)mUp();
 }
 function summary(){
   var y=st.y,cnt={new:0,up:0,down:0,close:0},tc=0,ts=0;
@@ -312,7 +380,7 @@ function detail(o){
   var dt=document.getElementById('detail');dt.innerHTML=h;dt.classList.add('show');document.getElementById('overview').style.display='none';
   document.getElementById('bk').onclick=function(){st.sel=null;dt.classList.remove('show');document.getElementById('overview').style.display='';clearZones();render()};
 }
-function select(o){st.sel=o;drawZones(o);if(map.getLevel()>5)map.setLevel(5);map.panTo(new kakao.maps.LatLng(o.lat,o.lng));render();document.querySelector('.scroll').scrollTop=0}
+function select(o){st.sel=o;drawZones(o);if(map.getLevel()>5)map.setLevel(5);panLL(o.lat,o.lng);render();document.querySelector('.scroll').scrollTop=0;if(window.mSheet)mSheet('half')}
 kakao.maps.event.addListener(map,'zoom_changed',function(){render()});
 (function(){try{if(!kakao.maps.services)return;var g=new kakao.maps.services.Geocoder();D.forEach(function(o){if(!o.geo)return;g.addressSearch(o.geo,function(r,s){if(s===kakao.maps.services.Status.OK&&r[0]){o.lat=+r[0].y;o.lng=+r[0].x;render()}})})}catch(e){}})();
 document.getElementById('base').addEventListener('input',function(e){var v=Math.min(+e.target.value,+st.y-1);st.base=String(v);e.target.value=v;render()});
@@ -321,22 +389,22 @@ document.getElementById('base').addEventListener('input',function(e){var v=Math.
   function norm(s){return s.replace(/\s/g,'').replace('초등학교','초').replace('중학교','중').replace('고등학교','고').replace('병설유치원','병설유').replace('유치원','유')}
   function go(o){if(pin){pin.setMap(null);pin=null}Object.keys(LV).forEach(function(x){st.lv[x]=1});Object.keys(st.ch).forEach(function(k){st.ch[k]=1});
     if(!o.y[st.y]||(!sc(o,st.y)&&!o.y[st.y].ic)){st.y=o.y['2027']?'2027':'2026';st.base='2023'}
-    q.value=o.n;R.hidden=true;select(o);if(map.getLevel()>4)map.setLevel(4);map.panTo(new kakao.maps.LatLng(o.lat,o.lng))}
+    q.value=o.n;R.hidden=true;select(o);if(map.getLevel()>4)map.setLevel(4);panLL(o.lat,o.lng);if(mob())q.blur()}
   function inRing(x,y,r){var c=false;for(var i=0,j=r.length-1;i<r.length;j=i++){var xi=r[i][0],yi=r[i][1],xj=r[j][0],yj=r[j][1];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c}
   function inZone(f,x,y){var P=f.t==='Polygon'?[f.c]:f.c;return P.some(function(poly){return inRing(x,y,poly[0])&&!poly.slice(1).some(function(h){return inRing(x,y,h)})})}
-  function showAddr(lat,lng,label){
+  function showAddr(lat,lng,label,me){
     var ids=Object.keys(Z).filter(function(id){return inZone(Z[id],lng,lat)});
     var el=ids.filter(function(id){return /통학구역$/.test(Z[id].nm)}).sort(function(a,b){return /공동/.test(Z[a].nm)-/공동/.test(Z[b].nm)}),mid=ids.filter(function(id){return !/통학구역$/.test(Z[id].nm)});
     st.sel=null;render();clearZones();
     el.concat(mid).forEach(function(id,k){var f=Z[id],isM=mid.indexOf(id)>=0,P=f.t==='Polygon'?[f.c]:f.c;P.forEach(function(poly){
       var pg=new kakao.maps.Polygon({path:poly.map(function(r){return r.map(function(p){return new kakao.maps.LatLng(p[1],p[0])})}),strokeWeight:isM?2:2.5,strokeColor:isM?'#6d28d9':(k===0?'#0f766e':'#b45309'),strokeOpacity:.9,strokeStyle:isM?'shortdash':'solid',fillColor:isM?'#8b5cf6':(k===0?'#14b8a6':'#f59e0b'),fillOpacity:isM?.06:.14});pg.setMap(map);polys.push(pg)})});
-    if(pin)pin.setMap(null);var pd=document.createElement('div');pd.className='pin';pd.innerHTML='<span></span>';
+    if(pin)pin.setMap(null);var pd=document.createElement('div');pd.className=me?'pin me':'pin';pd.innerHTML='<span></span>';
     pin=new kakao.maps.CustomOverlay({position:new kakao.maps.LatLng(lat,lng),content:pd,xAnchor:0,yAnchor:0,zIndex:50});pin.setMap(map);
-    if(map.getLevel()>5)map.setLevel(5);map.panTo(new kakao.maps.LatLng(lat,lng));
+    if(map.getLevel()>5)map.setLevel(5);panLL(lat,lng);
     var es=[];el.forEach(function(id){(Z[id].nm.replace(/(공동)?(\(일방\))?통학구역$/,'').match(/.+?초/g)||[]).forEach(function(n){if(es.indexOf(n)<0)es.push(n)})});
     var ms=D.filter(function(o){return o.lv==='중'&&o.z&&o.z.some(function(z){return mid.indexOf(z)>=0})}).map(function(o){return o.n});
     function link(n){var o=D.find(function(x){return x.n===n});return o?'<a href="#" class="sl" data-n="'+n+'">'+n+'</a>':'<span style="color:var(--sub)">'+n+' (특수학급 없음)</span>'}
-    var h='<span class="back" id="bk2">← 목록으로</span><h2 style="font-size:16px">'+label+'</h2><div class="ad">검색한 주소의 학구</div>';
+    var h='<span class="back" id="bk2">← 목록으로</span><h2 style="font-size:16px">'+label+'</h2><div class="ad">'+(me?'지금 있는 곳의 학구예요'+(me>150?' (위치 오차 약 '+(me<1000?Math.round(me/10)*10+'m':(me/1000).toFixed(1)+'km')+')':''):'검색한 주소의 학구')+'</div>';
     h+='<h4>초등학교 통학구역</h4><p>'+(el.length?el.map(function(id){return Z[id].nm}).join(', '):'찾지 못했어요')+'</p>'+(es.length?'<p style="margin-top:4px">'+es.map(link).join(' · ')+'</p>':'');
     h+='<h4>중학군</h4><p>'+(mid.length?mid.map(function(id){return Z[id].nm}).join(', '):'찾지 못했어요')+'</p>'+(ms.length?'<p style="margin-top:4px;line-height:1.8">특수학급 설치 중학교: '+ms.map(link).join(' · ')+'</p>':'');
     var LN={'유':'유치원','초':'초등학교','중':'중학교','고':'고등학교'},nh='';
@@ -345,14 +413,14 @@ document.getElementById('base').addEventListener('input',function(e){var v=Math.
     ['유','초','중','고'].forEach(function(lv){if(!st.lv[lv])return;
       var L=D.filter(function(o){var r=o.y[st.y];return o.lv===lv&&o.lat&&r&&(sc(o,st.y)>0||r.ic>0)}).map(function(o){return {o:o,d:hv(lat,lng,o.lat,o.lng)}}).sort(function(x,y){return x.d-y.d}).slice(0,5);
       if(!L.length)return;
-      nh+='<div class="nr"><b>'+LN[lv]+'</b>'+L.map(function(x,i){var o=x.o,r=o.y[st.y],u='https://map.kakao.com/link/from/'+encodeURIComponent('검색 위치')+','+lat+','+lng+'/to/'+encodeURIComponent(o.n)+','+o.lat+','+o.lng;
+      nh+='<div class="nr"><b>'+LN[lv]+'</b>'+L.map(function(x,i){var o=x.o,r=o.y[st.y],u='https://map.kakao.com/link/from/'+encodeURIComponent(me?'현재 위치':'검색 위치')+','+lat+','+lng+'/to/'+encodeURIComponent(o.n)+','+o.lat+','+o.lng;
         return '<div class="nri"><span class="nrk">'+(i+1)+'</span><a href="#" class="sl" data-n="'+o.n+'">'+o.n+'</a><span class="nrs">'+(sc(o,st.y)?'특수 '+sc(o,st.y)+'학급':'순회')+'</span><span class="nrd">'+fd(x.d)+'</span><a class="nav" href="'+u+'" target="_blank" rel="noopener">길찾기</a></div>'}).join('')+'</div>'});
     h+='<h4>가까운 특수학급 설치교 <span style="font-weight:400;color:var(--sub);font-size:11.5px">('+(st.y==='2027'?'2027 예상':st.y)+' 기준 · 직선거리)</span></h4>'+(nh||'<p>선택한 학교급에 해당하는 학교가 없어요.</p>');
     h+='<p class="note">학구 경계는 지도에 넣은 통학구역·중학군 경계 자료 기준이에요. 실제 배정은 주소지·학교 사정에 따라 다를 수 있어요. 거리는 직선거리이며, 길찾기를 누르면 카카오맵에서 실제 경로를 볼 수 있어요.</p>';
     var dt=document.getElementById('detail');dt.innerHTML=h;dt.classList.add('show');document.getElementById('overview').style.display='none';
     dt.querySelectorAll('.sl').forEach(function(a){a.onclick=function(e){e.preventDefault();go(D.find(function(x){return x.n===a.dataset.n}))}});
     document.getElementById('bk2').onclick=function(){if(pin){pin.setMap(null);pin=null}dt.classList.remove('show');document.getElementById('overview').style.display='';clearZones();render()};
-    var zb=document.getElementById('zb');zb.innerHTML='<b>주소</b> · '+label+(es.length?' · 초 '+es.join('/'):'')+(mid.length?' · '+mid.map(function(id){return Z[id].nm}).join('/'):'');zb.style.display='block';
+    var zb=document.getElementById('zb');zb.innerHTML=(me?'<b>현재 위치</b>':'<b>주소</b> · '+label)+(es.length?' · 초 '+es.join('/'):'')+(mid.length?' · '+mid.map(function(id){return Z[id].nm}).join('/'):'');zb.style.display='block';if(window.mSheet){document.querySelector('.scroll').scrollTop=0;q.blur();mUp();mSheet('half')}
   }
 function kwS(P,q,cb,opt,pre){pre=pre||'';var OK=kakao.maps.services.Status.OK,n=q.replace(/\s+/g,''),b=n.replace(/(아파트|APT)$/i,''),V=[q];if(b!==n)V.push(b);[8,6,4].forEach(function(k){if(b.length>k+1)V.push(b.slice(0,k))});
 var i=0;(function nx(){if(i>=V.length){cb([],kakao.maps.services.Status.ZERO_RESULT);return}var v=V[i++],strict=i>2;P.keywordSearch(pre+v,function(d,s){if(s===OK&&d.length){var f=d.filter(function(x){var pn=x.place_name.replace(/\s+/g,'');return pn.indexOf(b)>=0||b.indexOf(pn.replace(/(아파트|APT)$/i,''))>=0});if(f.length){cb(f,s);return}if(!strict){cb(d,s);return}}nx()},opt)})()}
@@ -361,6 +429,17 @@ var i=0;(function nx(){if(i>=V.length){cb([],kakao.maps.services.Status.ZERO_RES
     var g=new kakao.maps.services.Geocoder();
     g.addressSearch(v,function(r,s){if(s===kakao.maps.services.Status.OK&&r[0]){showAddr(+r[0].y,+r[0].x,r[0].address_name||v);return}
       kwS(new kakao.maps.services.Places(),v,function(r2,s2){if(s2===kakao.maps.services.Status.OK&&r2[0]){showAddr(+r2[0].y,+r2[0].x,r2[0].place_name+' ('+(r2[0].road_address_name||r2[0].address_name)+')')}else alertBox('"'+v+'" 주소를 찾지 못했어요. 도로명이나 동·번지로 다시 검색해 보세요.')},undefined,'수원 ')})}
+  /* 현재 위치 */
+  var lb=document.getElementById('loc'),tt=null;
+  function toast(m){var e=document.getElementById('toast');if(!e){e=document.createElement('div');e.id='toast';e.setAttribute('role','status');document.querySelector('.app').appendChild(e)}e.textContent=m;e.style.display='';clearTimeout(tt);tt=setTimeout(function(){e.style.display='none'},5000)}
+  lb.addEventListener('click',function(ev){ev.stopPropagation();
+    if(!navigator.geolocation){toast('이 브라우저에서는 현재 위치를 쓸 수 없어요. 주소로 검색해 주세요.');return}
+    var s=lb.querySelector('span');function done(){lb.disabled=false;s.textContent='현재 위치'}
+    lb.disabled=true;s.textContent='찾는 중…';
+    navigator.geolocation.getCurrentPosition(function(p){done();var a=p.coords.latitude,b=p.coords.longitude,ac=Math.max(1,p.coords.accuracy||1);q.value='';showAddr(a,b,'현재 위치',ac);
+      try{new kakao.maps.services.Geocoder().coord2RegionCode(b,a,function(r,k){var h=document.querySelector('#detail h2');if(k===kakao.maps.services.Status.OK&&r[0]&&h&&h.textContent==='현재 위치')h.textContent='현재 위치 ('+[r[0].region_2depth_name,r[0].region_3depth_name].filter(Boolean).join(' ')+')'})}catch(x){}},
+    function(e){done();toast(e.code===1?'위치 권한이 꺼져 있어요. 브라우저 설정에서 이 사이트의 위치를 허용해 주세요.':e.code===3?'위치를 찾는 데 시간이 오래 걸려요. 다시 눌러 주세요.':'현재 위치를 찾지 못했어요. 휴대폰의 위치 기능이 켜져 있는지 확인해 주세요.')},
+    {enableHighAccuracy:true,timeout:12000,maximumAge:30000})});
   function alertBox(m){R.innerHTML='<div class="none">'+m+'</div>';R.hidden=false}
   var RK='sc-recent';function rcGet(){try{return JSON.parse(localStorage.getItem(RK))||[]}catch(e){return []}}
   function rcSet(L){try{localStorage.setItem(RK,JSON.stringify(L))}catch(e){}}
@@ -383,6 +462,35 @@ var i=0;(function nx(){if(i>=V.length){cb([],kakao.maps.services.Status.ZERO_RES
   q.addEventListener('blur',function(){setTimeout(function(){R.hidden=true},150)});
 })();
 buildControls();document.querySelectorAll('#modes .btn').forEach(function(b){b.onclick=function(){st.mode=b.dataset.m;render()}});render();
+/* 휴대폰 화면: 위쪽 검색·연도, 필터 창, 아래에서 올라오는 정보 창 */
+(function(){var G=function(i){return document.getElementById(i)},side=G('side'),mt=G('mtop'),fil=G('mfil'),fb=G('mfb'),sc0=side.querySelector('.scroll'),state='peek',PH=G('q').placeholder;
+  var home=[document.querySelector('.srch'),G('years'),G('levels'),G('changes'),G('slider'),G('modes'),G('legend')].map(function(e){var m=document.createComment('');e.parentNode.insertBefore(m,e);return {e:e,m:m}});
+  function place(){if(mob()){G('mbar').insertBefore(home[0].e,fb);mt.insertBefore(home[1].e,fil);home.slice(2).forEach(function(h){fil.insertBefore(h.e,G('mtip'))});home[0].e.firstChild.placeholder='학교명 또는 주소 검색'}
+    else{home[0].e.firstChild.placeholder=PH;home.forEach(function(h){h.m.parentNode.insertBefore(h.e,h.m.nextSibling)});side.style.height='';filter(false)}
+    size();if(map.relayout)map.relayout()}
+  function hs(s){var H=innerHeight;if(s==='full')return H-mt.offsetHeight-8;if(s==='half')return Math.round(H*.46);
+    return side.classList.contains('det')?112:G('grip').offsetHeight+side.querySelector('.head').offsetHeight+G('sum').offsetHeight}
+  function size(){document.documentElement.style.setProperty('--mth',(mt.offsetHeight-(fil.classList.contains('show')?fil.offsetHeight+7:0))+'px');if(!mob())return;side.classList.toggle('peek',state==='peek');side.style.height=hs(state)+'px';document.documentElement.style.setProperty('--sh',hs(state)+'px')}
+  function filter(on){fil.classList.toggle('show',on);fb.classList.toggle('on',on);fb.setAttribute('aria-expanded',on);if(on)window.mSheet('peek')}
+  window.mSheet=function(s){if(!mob())return;state=s;if(s!=='peek'&&fil.classList.contains('show'))filter(false);if(s==='peek')sc0.scrollTop=0;size()};
+  window.mUp=function(){if(!mob())return;var d=G('detail').classList.contains('show');if(d!==side.classList.contains('det')){side.classList.toggle('det',d)}
+    G('mp').textContent=st.y==='2023'?'2023년 현황':st.base+' → '+st.y+(st.y==='2027'?' 예상':'')+' 특수학급 비교';
+    fb.classList.toggle('mod',!Object.keys(LV).every(function(k){return st.lv[k]})||!Object.keys(CH).every(function(k){return st.ch[k]}));size()};
+  fb.onclick=function(){filter(!fil.classList.contains('show'))};G('mdone').onclick=function(){filter(false)};
+  var y0=null,h0=0,mv=false,ly=0,lt=0,vy=0,pid=0;
+  side.addEventListener('pointerdown',function(e){if(!mob()||(state!=='peek'&&!e.target.closest('.grip,.head')))return;y0=ly=e.clientY;lt=e.timeStamp;vy=0;h0=side.offsetHeight;mv=false;pid=e.pointerId});
+  side.addEventListener('pointermove',function(e){if(y0===null||e.pointerId!==pid)return;var d=y0-e.clientY;if(!mv){if(Math.abs(d)<7)return;mv=true;side.classList.add('drag');try{side.setPointerCapture(pid)}catch(x){}}
+    if(e.timeStamp>lt)vy=(ly-e.clientY)/(e.timeStamp-lt);ly=e.clientY;lt=e.timeStamp;side.style.height=Math.max(70,Math.min(hs('full'),h0+d))+'px'});
+  function end(e){if(y0===null||e.pointerId!==pid)return;y0=null;side.classList.remove('drag');
+    if(!mv){if(e.type==='pointerup'&&!e.target.closest('button,a,input,.back'))mSheet(state==='peek'?'half':'peek');return}
+    var h=side.offsetHeight,L=['peek','half','full'],i=L.indexOf(state);if(Math.abs(vy)>.45){mSheet(L[Math.max(0,Math.min(2,i+(vy>0?1:-1)))]);return}
+    mSheet(L.slice().sort(function(a,b){return Math.abs(hs(a)-h)-Math.abs(hs(b)-h)})[0])}
+  side.addEventListener('pointerup',end);side.addEventListener('pointercancel',end);
+  G('grip').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();mSheet(state==='peek'?'half':'peek')}});
+  ['dragstart','click'].forEach(function(n){kakao.maps.event.addListener(map,n,function(){if(!mob())return;filter(false);mSheet('peek')})});
+  addEventListener('resize',function(){if(mob())size()});
+  if(MQ.addEventListener)MQ.addEventListener('change',function(){place();render()});
+  place();mUp()})();
 </script>
 </body>
 </html>
